@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.asset.mapper.AssetDeviceMetricsHourMapper">
+
+    <resultMap id="AssetDeviceMetricsHourResult" type="org.dromara.asset.domain.AssetDeviceMetricsHour">
+        <id property="id" column="id"/>
+        <result property="deviceId" column="device_id"/>
+        <result property="metricName" column="metric_name"/>
+        <result property="statTime" column="stat_time"/>
+        <result property="avgValue" column="avg_value"/>
+        <result property="maxValue" column="max_value"/>
+        <result property="minValue" column="min_value"/>
+        <result property="sampleCount" column="sample_count"/>
+        <result property="tenantId" column="tenant_id"/>
+    </resultMap>
+
+    <select id="selectHourAggregate" resultMap="AssetDeviceMetricsHourResult">
+        SELECT
+            device_id,
+            metric_name,
+            AVG(metric_value) AS avg_value,
+            MAX(metric_value) AS max_value,
+            MIN(metric_value) AS min_value,
+            COUNT(*) AS sample_count,
+            tenant_id
+        FROM asset_device_metrics
+        WHERE collect_time &gt;= #{start} AND collect_time &lt; #{end}
+        GROUP BY device_id, metric_name, tenant_id
+    </select>
+
+</mapper>

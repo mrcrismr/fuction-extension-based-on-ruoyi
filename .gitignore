@@ -1,0 +1,79 @@
+######################################################################
+# Build Tools
+
+.gradle
+/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+######################################################################
+# IDE
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### VS CODE ###
+.vscode
+
+### JRebel ###
+rebel.xml
+
+### NetBeans ###
+nbproject/private/
+build/*
+nbbuild/
+nbdist/
+.nb-gradle/
+
+######################################################################
+# Others
+*.log
+*.log.gz
+*.xml.versionsBackup
+*.swp
+
+!*/build/*.java
+!*/build/*.html
+!*/build/*.xml
+
+.flattened-pom.xml
+
+application-local.yml
+application-ga.yml
+
+######################################################################
+# 本地私有内容与运行时产物（不提交到 GitHub）
+
+# 本地私有配置（数据库/Redis/MQTT/第三方授权等敏感信息）
+**/application-local.yml
+
+# SQL 开发过程草稿（已整合进 script/sql/asset.sql）
+script/sql/tablechange/
+
+# 个人笔记、截图与 AI 工具缓存
+项目改造/
+.claude/
+.codex/
+.obsidian/
+.screenshots/
+
+# 本地运行配置与日志、Redis 快照
+.run/
+logs/
+dump.rdb
+
+# 构建出的可执行 jar（内含编译后的配置文件，不要上传）
+script/bin/*.jar
